@@ -17,12 +17,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://jcdenc.github.io/studio-devis/favicon.png">
 <link rel="apple-touch-icon" href="https://jcdenc.github.io/studio-devis/apple-touch-icon.png">
-<meta name="theme-color" content="#F4EFE8">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://docs.google.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display&display=swap" rel="stylesheet">
 <style>
   :root{--fond:#F4EFE8;--carte:#FFFFFF;--brun:#350A07;--orange:#EE8938;--orange-f:#C96A1E;--sable:#E8D9C8;--gris:#7A6A63;--ligne:#E3D6C8;--vert:#2F7D4F;--rouge:#C8102E;--rayon:16px}
   *{box-sizing:border-box}
@@ -32,8 +32,50 @@
   button,input,select,textarea{font:inherit;color:inherit}
   .page{max-width:1120px;margin:0 auto;padding:0 16px}
 
-  /* En-tête */
-  .haut{position:sticky;top:0;z-index:20;background:rgba(244,239,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+  /* Bandeau du site vidigalriotour.com : même logo, même menu. Si le menu du site change, le changer aussi ici (deux listes : .menu et .menutel) */
+  .tete{background:#fff;color:#000;position:relative;z-index:19}
+  .tete .logo{display:block;width:108px;margin:0 auto;padding:13px 0 16px;box-sizing:content-box}
+  .tete .logo img{display:block;width:108px;height:108px}
+  .burger{border:0;background:none;color:#000;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+  .tete .burger{position:absolute;right:14px;top:16px}
+  .menu{display:none;background:#F7F7F7}
+  .menu ul,.menutel ul{list-style:none;margin:0;padding:0}
+  .menu,.menu button{font:300 16px/20px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.5px;color:#000}
+  .menu>ul{display:flex;padding:0 10px}
+  .menu>ul>li{flex:1 1 auto;position:relative;text-align:center}
+  .menu a,.menu button{display:block;width:100%;padding:10px 4px;border:0;background:none;text-decoration:none;white-space:nowrap;cursor:pointer;color:#000}
+  .menu a:hover,.menu button:hover,.menu [aria-current]{color:#757575}
+  .menu li ul{display:none;position:absolute;left:0;top:100%;min-width:100%;background:#fff;border-bottom:2px solid #333;padding:4px 0 8px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .menu li ul a{padding:13px 20px}
+  .menu>ul>li.ouvert>ul,.menu>ul>li:has(:focus-visible)>ul{display:block}
+  @media (hover:hover){.menu>ul>li:hover>ul{display:block}}
+  @media (min-width:1000px){
+    .tete .logo{width:188px;padding:0 0 11px}
+    .tete .logo img{width:188px;height:189px}
+    .tete .burger{display:none}
+    .menu{display:block}
+  }
+  .menutel{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:#000;overflow-y:auto}
+  .menutel::backdrop{background:#fff}
+  .menutel .x{position:absolute;right:14px;top:16px;width:48px;height:48px;border:0;background:none;cursor:pointer;color:#000;display:flex;align-items:center;justify-content:center;padding:0}
+  .menutel>ul{padding:72px 0 40px}
+  .menutel li{position:relative;text-align:center}
+  .menutel a,.menutel .ouvre{display:block;width:100%;border:0;background:none;color:#000;text-decoration:none;cursor:pointer;font:400 23px/1.35 "Playfair Display",Georgia,serif;padding:15px 56px}
+  .menutel [aria-current]{color:#6B6B6B}
+  .menutel .ouvre.fl,.menutel .ouvre .fl{position:absolute;left:14px;top:6px;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}
+  .menutel .fl svg{transition:transform .2s}
+  .menutel .ouvert .fl svg{transform:rotate(180deg)}
+  .menutel li ul{display:none;padding:2px 0 10px;background:#F7F7F7}
+  .menutel li.ouvert>ul{display:block}
+  .menutel li ul a{font-size:18px;padding:11px 24px}
+
+  /* Petite barre : prend le relais quand le bandeau est sorti de l'écran */
+  .haut{position:fixed;left:0;right:0;top:0;z-index:20;transform:translateY(-101%);visibility:hidden;transition:transform .2s,visibility .2s;background:rgba(244,239,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+  .haut.vu{transform:none;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.haut{transition:none}}
+  .haut .burger{width:40px;height:44px;margin-right:-8px;color:var(--brun)}
+  .haut .burger svg{width:22px;height:20px}
+  @media (min-width:1000px){.haut .burger{display:none}}
   .haut .page{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
   .marque{font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
   .marque span{color:var(--orange)}
@@ -275,15 +317,49 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://www.vidigalriotour.com/#organization", "name": "Vidigal RIO Tour", "url": "https://www.vidigalriotour.com", "description": "Guide francophone à Rio de Janeiro : visites privées et sur mesure en français (favela de Vidigal, forêt de Tijuca, City Tour, îles, bateau) avec un guide officiel Cadastur installé à Vidigal.", "telephone": "+55 21 97111-5575", "areaServed": {"@type": "City", "name": "Rio de Janeiro"}, "knowsLanguage": ["fr", "en", "pt"], "address": {"@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "postalCode": "22450-250", "addressCountry": "BR"}, "founder": {"@id": "https://www.vidigalriotour.com/guide#person"}, "award": "Établissement recommandé par le Petit Futé (2027)", "logo": "https://static.wixstatic.com/media/c046ee_793b8ac71e33477794018c5f64faeb59~mv2.png", "sameAs": ["https://www.google.com/maps/place/Vidigal+RIO+Tour+-+Jean+C.+Guide+Rio/@-22.9946952,-43.2344724,17z/data=!3m1!4b1!4m6!3m5!1s0x9bd547e09e9ea3:0xd951c30dde9b4b2!8m2!3d-22.9946952!4d-43.2344724!16s%2Fg%2F11vyrkkxm3", "https://www.petitfute.com/v40509-rio-de-janeiro/c1173-visites-points-d-interet/c1157-visites-guidees/2108005-vidigal-rio-tour.html", "https://www.facebook.com/JeanCdeRio", "https://www.instagram.com/jean_chris_de_rio/"]}, {"@type": "Person", "@id": "https://www.vidigalriotour.com/guide#person", "name": "Jean-Christophe Turcon", "jobTitle": "Guide francophone officiel à Rio de Janeiro (Cadastur)", "url": "https://www.vidigalriotour.com/guide", "worksFor": {"@id": "https://www.vidigalriotour.com/#organization"}, "knowsLanguage": ["fr", "en", "pt"], "homeLocation": {"@type": "Place", "name": "Vidigal, Rio de Janeiro"}}, {"@type": "WebPage", "@id": "https://sejour.vidigalriotour.com/experiences/", "url": "https://sejour.vidigalriotour.com/experiences/", "inLanguage": "fr", "name": "Guide francophone à Rio de Janeiro : nos expériences en français", "about": {"@id": "https://www.vidigalriotour.com/#organization"}}]}</script>
 </head>
 <body>
-<header class="haut">
+<header class="tete" id="tete">
+  <a class="logo" href="https://www.vidigalriotour.com/"><img src="https://static.wixstatic.com/media/c046ee_793b8ac71e33477794018c5f64faeb59~mv2.png/v1/crop/x_249,y_217,w_1510,h_1518/fill/w_376,h_378,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/logo.png" width="188" height="189" alt="Vidigal RIO Tour, accueil du site"></a>
+  <button class="burger" type="button" data-menu aria-label="Ouvrir le menu" aria-haspopup="dialog"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 3h15M2 13h26M14 23h14"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Menu du site">
+    <ul>
+      <li><a href="https://www.vidigalriotour.com/">Accueil</a><ul><li><a href="https://www.vidigalriotour.com/guide-francophone-rio">Guide francophone à Rio</a></li><li><a href="https://www.vidigalriotour.com/fixeur">Fixeur à Rio de Janeiro</a></li></ul></li>
+      <li><button type="button" class="ouvre" aria-expanded="false">Découvrir RIO</button><ul><li><a href="https://www.vidigalriotour.com/rio1">L’esprit Vidigal RIO Tour</a></li><li><a href="https://www.vidigalriotour.com/rio1/dia">Une journée à RIO</a></li><li><a href="https://www.vidigalriotour.com/rio1/tijuca1">Forêt de Tijuca</a></li><li><a href="https://www.vidigalriotour.com/rio1/ilhagigoia">Ilha Gigoia</a></li><li><a href="https://www.vidigalriotour.com/rio1/barradeguaratiba">Barra de Guaratiba</a></li><li><a href="https://www.vidigalriotour.com/rio1/barco">Rio en bateau</a></li><li><a href="https://www.vidigalriotour.com/rio1/voilier">Rio en voilier</a></li><li><a href="https://www.vidigalriotour.com/rio1/ilhagrande">Ilha Grande</a></li><li><a href="https://www.vidigalriotour.com/kombi">Rio en Kombi</a></li><li><a href="https://www.vidigalriotour.com/rio1/samba">Cours de Samba</a></li></ul></li>
+      <li><button type="button" class="ouvre" aria-expanded="false">Découvrir Vidigal</button><ul><li><a href="https://www.vidigalriotour.com/vidigal1">L’esprit Vidigal RIO Tour</a></li><li><a href="https://www.vidigalriotour.com/vidigal1/vidigal-favela-tour2">Vidigal Favela Tour</a></li><li><a href="https://www.vidigalriotour.com/vidigal1/doisirmaos">Morro Dois Irmãos</a></li></ul></li>
+      <li><a href="https://sejour.vidigalriotour.com/experiences/" aria-current="page">Nos Expériences</a></li>
+      <li><a href="https://www.vidigalriotour.com/blog">Blog &amp; infos</a></li>
+      <li><a href="https://www.vidigalriotour.com/about-2">Presse</a></li>
+      <li><a href="https://www.vidigalriotour.com/guide">Guide de Tourisme</a></li>
+      <li><a href="https://www.vidigalriotour.com/partenaires">Partenaires</a></li>
+      <li><a href="https://www.vidigalriotour.com/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<dialog class="menutel" id="menuTel" aria-label="Menu du site">
+  <button class="x" type="button" data-ferme aria-label="Fermer le menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l18 18M22 4L4 22"/></svg></button>
+  <ul>
+      <li><button type="button" class="ouvre fl" aria-expanded="false" aria-label="Sous-menu Accueil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><a href="https://www.vidigalriotour.com/">Accueil</a><ul><li><a href="https://www.vidigalriotour.com/guide-francophone-rio">Guide francophone à Rio</a></li><li><a href="https://www.vidigalriotour.com/fixeur">Fixeur à Rio de Janeiro</a></li></ul></li>
+      <li><button type="button" class="ouvre" aria-expanded="false"><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span>Découvrir RIO</button><ul><li><a href="https://www.vidigalriotour.com/rio1">L’esprit Vidigal RIO Tour</a></li><li><a href="https://www.vidigalriotour.com/rio1/dia">Une journée à RIO</a></li><li><a href="https://www.vidigalriotour.com/rio1/tijuca1">Forêt de Tijuca</a></li><li><a href="https://www.vidigalriotour.com/rio1/ilhagigoia">Ilha Gigoia</a></li><li><a href="https://www.vidigalriotour.com/rio1/barradeguaratiba">Barra de Guaratiba</a></li><li><a href="https://www.vidigalriotour.com/rio1/barco">Rio en bateau</a></li><li><a href="https://www.vidigalriotour.com/rio1/voilier">Rio en voilier</a></li><li><a href="https://www.vidigalriotour.com/rio1/ilhagrande">Ilha Grande</a></li><li><a href="https://www.vidigalriotour.com/kombi">Rio en Kombi</a></li><li><a href="https://www.vidigalriotour.com/rio1/samba">Cours de Samba</a></li></ul></li>
+      <li><button type="button" class="ouvre" aria-expanded="false"><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span>Découvrir Vidigal</button><ul><li><a href="https://www.vidigalriotour.com/vidigal1">L’esprit Vidigal RIO Tour</a></li><li><a href="https://www.vidigalriotour.com/vidigal1/vidigal-favela-tour2">Vidigal Favela Tour</a></li><li><a href="https://www.vidigalriotour.com/vidigal1/doisirmaos">Morro Dois Irmãos</a></li></ul></li>
+      <li><a href="https://sejour.vidigalriotour.com/experiences/" aria-current="page">Nos Expériences</a></li>
+      <li><a href="https://www.vidigalriotour.com/blog">Blog &amp; infos</a></li>
+      <li><a href="https://www.vidigalriotour.com/about-2">Presse</a></li>
+      <li><a href="https://www.vidigalriotour.com/guide">Guide de Tourisme</a></li>
+      <li><a href="https://www.vidigalriotour.com/partenaires">Partenaires</a></li>
+      <li><a href="https://www.vidigalriotour.com/contact">Contact</a></li>
+  </ul>
+</dialog>
+
+<div class="haut" id="haut">
   <div class="page">
     <a class="marque" href="https://www.vidigalriotour.com/">Vidigal <span>RIO</span> Tour</a>
     <nav>
       <a class="site" href="https://www.vidigalriotour.com/">Le site</a>
       <a class="cta" href="#demande">Ma demande <span id="nbHaut"></span></a>
+      <button class="burger" type="button" data-menu aria-label="Ouvrir le menu" aria-haspopup="dialog"><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 3h15M2 13h26M14 23h14"/></svg></button>
     </nav>
   </div>
-</header>
+</div>
 
 <main class="page">
   <section class="hero" style="background-image:url('https://static.wixstatic.com/media/c046ee_2358fcbbd31c4b78b7d1c487de7324d9~mv2.jpeg/v1/fill/w_1400,h_700,al_c,q_80,enc_auto/rio.jpg')">
@@ -873,6 +949,21 @@
         a.innerHTML = 'Oups, la demande n’est pas partie. Réessayez dans un instant, ou envoyez-la directement sur WhatsApp : <a href="https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texteWhatsApp(d)) + '" target="_blank" rel="noopener"><b>envoyer par WhatsApp</b></a>.';
       });
   }
+
+  /* ---------- Bandeau du site ---------- */
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { $('haut').classList.toggle('vu', !l[l.length - 1].isIntersecting); }).observe($('tete'));
+  else $('haut').classList.add('vu');
+  function plier(li, ouvrir) { li.classList.toggle('ouvert', ouvrir); var b = li.querySelector('.ouvre'); if (b) b.setAttribute('aria-expanded', ouvrir); }
+  function replier(sauf) { document.querySelectorAll('.menu .ouvert, .menutel .ouvert').forEach(function (li) { if (li !== sauf) plier(li, false); }); }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ouvre'), li = b && b.closest('li'), mt = $('menuTel');
+    if (b && b.closest('.menu') && ev.pointerType === 'mouse') return;   // à la souris, le survol suffit
+    replier(li);
+    if (li) plier(li, !li.classList.contains('ouvert'));
+    if (ev.target.closest('[data-menu]')) { if (mt.showModal) mt.showModal(); else mt.setAttribute('open', ''); document.documentElement.style.overflow = 'hidden'; }
+    if (ev.target.closest('[data-ferme]') || ev.target.closest('.menutel [aria-current]')) { ev.preventDefault(); if (mt.close) mt.close(); else { mt.removeAttribute('open'); document.documentElement.style.overflow = ''; } }
+  });
+  $('menuTel').addEventListener('close', function () { document.documentElement.style.overflow = ''; replier(); });
 
   /* ---------- Démarrage ---------- */
   var q = new URLSearchParams(location.search);
